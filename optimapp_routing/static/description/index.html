@@ -1,0 +1,141 @@
+<section class="oe_container py-4">
+    <div class="container">
+        <!-- Hero Header -->
+        <div class="text-center mb-5">
+            <span class="badge rounded-pill px-3 py-2 mb-3" style="background-color: #e6f7f2; color: #0f766e; font-size: 13px;">
+                Odoo 20 Decision Intelligence &bull; Powered by Timefold Solver
+            </span>
+            <h1 class="display-5 fw-bold mb-3" style="color: #111827;">
+                OptimApp Routing &mdash; AI Fleet &amp; Delivery Optimization
+            </h1>
+            <p class="lead text-muted mx-auto mb-4" style="max-width: 780px;">
+                Stop planning delivery routes by hand. OptimApp connects Odoo 20 to a dedicated Vehicle Routing (VRP) &amp; Pickup-and-Delivery engine to generate optimal, time-window-compliant routes in seconds&mdash;with interactive OpenStreetMap visualization and Human-in-the-Loop simulation.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap mb-4">
+                <a href="https://open-teck.com" target="_blank" class="btn btn-lg px-4 py-2 text-white fw-semibold" style="background-color: #0d9488; border-radius: 8px;">
+                    Get Started &mdash; &euro;1/mo (300 Solver Seconds)
+                </a>
+            </div>
+            <div class="mt-4">
+                <img src="banner.png" alt="OptimApp Routing for Odoo 20" class="img-fluid rounded shadow-sm border"/>
+            </div>
+        </div>
+
+        <!-- 3 Core Value Pillars -->
+        <div class="row g-4 my-5">
+            <div class="col-md-4">
+                <div class="p-4 h-100 rounded border bg-white shadow-sm">
+                    <h4 class="fw-bold mb-3" style="color: #0f766e;">1. Zero Rule &amp; Capacity Violations</h4>
+                    <p class="text-muted mb-0">
+                        Respects vehicle capacities (<code>weight</code>, <code>volume</code>, <code>parcels</code>), strict customer time windows, driver shift hours, and point-to-point <strong>Pickup &amp; Delivery</strong> sequence rules automatically.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 h-100 rounded border bg-white shadow-sm">
+                    <h4 class="fw-bold mb-3" style="color: #0f766e;">2. Interactive Map &amp; Simulation</h4>
+                    <p class="text-muted mb-0">
+                        Inspect color-coded routes, numbered stops, and optimization scores (<code>0 Violations</code>) directly on an interactive <strong>OpenStreetMap</strong> preview before applying routes in one click.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 h-100 rounded border bg-white shadow-sm">
+                    <h4 class="fw-bold mb-3" style="color: #0f766e;">3. Zero Data Retention &amp; Privacy</h4>
+                    <p class="text-muted mb-0">
+                        Powered by open-source Timefold Solver (Apache 2.0) on dedicated high-frequency Ryzen servers. Address and delivery data is processed strictly in memory and never retained after solving.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Inside Odoo 20 -->
+        <div class="my-5 pt-3">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" style="color: #111827;">How It Works Inside Odoo 20</h2>
+                <p class="text-muted">100% native Odoo interface with built-in OpenStreetMap geolocation&mdash;no external spreadsheets or paid map API keys required.</p>
+            </div>
+
+            <div class="mb-5">
+                <h4 class="fw-bold mb-2" style="color: #111827;">Step 1: Connect Your API Key &amp; Configure Constraints</h4>
+                <p class="text-muted mb-3">
+                    Link your Odoo 20 instance in under 2 minutes and customize Hard, Medium, and Soft weights&mdash;such as vehicle load caps, Pickup-before-Delivery order, time windows, and travel distance priorities.
+                </p>
+                <img src="optimapp_3_steps.png" alt="OptimApp Setup Steps" class="img-fluid rounded shadow-sm border"/>
+            </div>
+
+            <div class="mb-5">
+                <h4 class="fw-bold mb-2" style="color: #111827;">Step 2: From Manual Route Chaos to AI-Optimized Tours</h4>
+                <p class="text-muted mb-3">
+                    Automatically geolocate customer addresses via OpenStreetMap, group point-to-point pickups and deliveries on the right vehicle (car, van, cargo bike, or foot), and eliminate late arrivals.
+                </p>
+                <img src="routing_before_after.png" alt="OptimApp Routing Before and After" class="img-fluid rounded shadow-sm border"/>
+            </div>
+
+            <div class="mb-5">
+                <h4 class="fw-bold mb-2" style="color: #111827;">Step 3: Review Interactive Map Simulation &amp; Apply in One Click</h4>
+                <p class="text-muted mb-3">
+                    Verify zero constraint violations, explore color-coded road routes with numbered stops on OpenStreetMap, and publish the sequenced stop list to your drivers in one click.
+                </p>
+                <img src="routing_simulation_preview.png" alt="OptimApp Routing Map Simulation Preview" class="img-fluid rounded shadow-sm border"/>
+            </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="my-5 pt-4 border-top">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold" style="color: #111827;">Simple, Compute-Based SaaS Plans</h2>
+                <p class="text-muted">One API key unlocks both <strong>OptimApp Planning</strong> and <strong>OptimApp Routing</strong>. You are only billed for actual solver compute seconds used.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 h-100 rounded border bg-white shadow-sm">
+                        <h5 class="fw-bold">Discovery</h5>
+                        <div class="h2 fw-bold my-2" style="color: #0d9488;">&euro;1 <small class="fs-6 text-muted">/ month</small></div>
+                        <p class="text-muted small">Full solver engine for evaluation &amp; small fleets</p>
+                        <ul class="list-unstyled small mb-4">
+                            <li class="mb-2">&#10003; <strong>300 solver seconds</strong> included / month</li>
+                            <li class="mb-2">&#10003; Full VRP &amp; Pickup/Delivery engine</li>
+                            <li class="mb-2">&#10003; Interactive OpenStreetMap Simulation</li>
+                        </ul>
+                        <a href="https://open-teck.com" target="_blank" class="btn btn-outline-secondary w-100">Start Discovery (&euro;1/mo)</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 h-100 rounded border shadow-sm bg-white" style="border-color: #0d9488 !important; border-width: 2px !important;">
+                        <span class="badge mb-2" style="background-color: #0d9488;">Most Popular</span>
+                        <h5 class="fw-bold">Pro</h5>
+                        <div class="h2 fw-bold my-2" style="color: #0d9488;">&euro;49 <small class="fs-6 text-muted">/ month</small></div>
+                        <p class="text-muted small">For growing delivery &amp; field operations</p>
+                        <ul class="list-unstyled small mb-4">
+                            <li class="mb-2">&#10003; <strong>3,600 solver seconds</strong> (1h pure compute) / month</li>
+                            <li class="mb-2">&#10003; Custom solving duration until score convergence</li>
+                            <li class="mb-2">&#10003; Priority solver queue &amp; email support</li>
+                        </ul>
+                        <a href="https://open-teck.com" target="_blank" class="btn text-white w-100" style="background-color: #0d9488;">Choose Pro (&euro;49/mo)</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 h-100 rounded border bg-white shadow-sm">
+                        <h5 class="fw-bold">Enterprise</h5>
+                        <div class="h2 fw-bold my-2" style="color: #0d9488;">&euro;149 <small class="fs-6 text-muted">/ month</small></div>
+                        <p class="text-muted small">For large multi-depot logistics organizations</p>
+                        <ul class="list-unstyled small mb-4">
+                            <li class="mb-2">&#10003; <strong>18,000 solver seconds</strong> (5h pure compute) / month</li>
+                            <li class="mb-2">&#10003; Unlimited solving duration per optimization</li>
+                            <li class="mb-2">&#10003; Multi-environment API support (Prod + Staging)</li>
+                        </ul>
+                        <a href="https://open-teck.com" target="_blank" class="btn btn-outline-secondary w-100">Choose Enterprise (&euro;149/mo)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-muted small mt-4">
+                <p class="mb-1">All prices exclude VAT. EU B2B reverse charge (0% VAT) or local Belgian VAT (21%) applies automatically at checkout.</p>
+                <p class="mb-1"><strong>Requirements:</strong> Odoo 20.0 (Community or Enterprise), <code>optimapp_core</code> (installed automatically), and an active OptimApp API key.</p>
+                <p class="mb-0">Developed and maintained by <strong>Open-Teck</strong> (Belgium) &bull; <a href="https://open-teck.com" target="_blank">https://open-teck.com</a></p>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="optimapp_profile_routing_default" model="optimapp.profile">
+        <field name="name">Standard Fleet &amp; Delivery VRP</field>
+        <field name="domain_type">routing</field>
+        <field name="spent_limit_seconds">20</field>
+        <field name="simulation_mode" eval="True"/>
+    </record>
+
+    <record id="optimapp_constraint_vehicle_capacity" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_routing_default"/>
+        <field name="name">Respect Vehicle Capacity (Weight / Volume / Parcels)</field>
+        <field name="code">vehicleCapacityExceeded</field>
+        <field name="impact_level">hard</field>
+        <field name="weight_value">10</field>
+    </record>
+
+    <record id="optimapp_constraint_pnd_same_vehicle" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_routing_default"/>
+        <field name="name">Pickup &amp; Delivery on Same Vehicle</field>
+        <field name="code">pickupAndDeliverySameVehicle</field>
+        <field name="impact_level">hard</field>
+        <field name="weight_value">10</field>
+    </record>
+
+    <record id="optimapp_constraint_pnd_order" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_routing_default"/>
+        <field name="name">Pickup Before Delivery Sequence</field>
+        <field name="code">pickupBeforeDeliveryOrder</field>
+        <field name="impact_level">hard</field>
+        <field name="weight_value">10</field>
+    </record>
+
+    <record id="optimapp_constraint_time_windows" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_routing_default"/>
+        <field name="name">Respect Customer Time Windows &amp; Driver Shift</field>
+        <field name="code">timeWindowsAndShiftBounds</field>
+        <field name="impact_level">hard</field>
+        <field name="weight_value">10</field>
+    </record>
+
+    <record id="optimapp_constraint_unassigned_stop" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_routing_default"/>
+        <field name="name">Assign All Stops (Minimize Unserved Orders)</field>
+        <field name="code">unassignedStopPenalty</field>
+        <field name="impact_level">medium</field>
+        <field name="weight_value">10</field>
+    </record>
+
+    <record id="optimapp_constraint_travel_time" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_routing_default"/>
+        <field name="name">Minimize Total Driving/Riding Time</field>
+        <field name="code">minimizeTotalTravelTime</field>
+        <field name="impact_level">soft</field>
+        <field name="weight_value">5</field>
+    </record>
+
+    <record id="optimapp_constraint_travel_distance" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_routing_default"/>
+        <field name="name">Minimize Total Distance (Detour Factor Threshold)</field>
+        <field name="code">minimizeTotalDistance</field>
+        <field name="impact_level">soft</field>
+        <field name="weight_value">2</field>
+        <field name="has_threshold" eval="True"/>
+        <field name="threshold_value">1.35</field>
+        <field name="threshold_unit">ratio</field>
+    </record>
+</odoo>

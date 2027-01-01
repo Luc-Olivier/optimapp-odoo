@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Héritage de la vue optimapp.job pour afficher la simulation VRP -->
+    <record id="view_optimapp_job_form_routing" model="ir.ui.view">
+        <field name="name">optimapp.job.form.routing</field>
+        <field name="model">optimapp.job</field>
+        <field name="inherit_id" ref="optimapp_core.view_optimapp_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Route Simulation" invisible="not is_routing_domain">
+                    <field name="is_routing_domain" invisible="1"/>
+                    <div class="w-100">
+                        <field name="routing_map_data" widget="optimapp_routing_map" nolabel="1" class="w-100 d-block"/>
+                        <field name="routing_simulation_html" nolabel="1" class="w-100 d-block"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vue Formulaire d'un Plan de Tournées -->
+    <record id="view_optimapp_routing_plan_form" model="ir.ui.view">
+        <field name="name">optimapp.routing.plan.form</field>
+        <field name="model">optimapp.routing.plan</field>
+        <field name="arch" type="xml">
+            <form string="Route Optimization Plan">
+                <header>
+                    <button name="action_optimize_routes" type="object" string="Optimize Routes (AI)" class="btn-primary"/>
+                    <button name="action_geolocate_all" type="object" string="Geolocate Addresses (OSM)" class="btn-secondary"/>
+                    <field name="job_state" widget="statusbar" statusbar_visible="draft,running,simulated,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Brussels Morning Deliveries"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="route_date"/>
+                            <field name="depot_partner_id"/>
+                        </group>
+                        <group>
+                            <field name="profile_id"/>
+                            <field name="job_id"/>
+                            <field name="job_score"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Deliveries &amp; Pickups">
+                            <field name="stop_ids">
+                                <list editable="bottom" decoration-success="vehicle_id != False" decoration-muted="vehicle_id == False">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="vehicle_id"/>
+                                    <field name="stop_type"/>
+                                    <field name="pair_code" placeholder="Optional pair ID"/>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="weight_kg" sum="Total kg"/>
+                                    <field name="parcels_count" sum="Total Parcels"/>
+                                    <field name="tw_start_hour" widget="float_time"/>
+                                    <field name="tw_end_hour" widget="float_time"/>
+                                    <field name="service_duration_min"/>
+                                    <field name="latitude" optional="hide"/>
+                                    <field name="longitude" optional="hide"/>
+                                    <field name="google_maps_url" widget="url" text="GPS"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Vehicles &amp; Couriers">
+                            <field name="vehicle_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="fleet_vehicle_id" optional="show"/>
+                                    <field name="routing_profile"/>
+                                    <field name="shift_start_hour" widget="float_time"/>
+                                    <field name="shift_end_hour" widget="float_time"/>
+                                    <field name="max_weight_kg"/>
+                                    <field name="max_volume_m3"/>
+                                    <field name="max_parcels"/>
+                                    <field name="open_route"/>
+                                    <field name="total_stops_count"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Route Map">
+                            <div class="w-100">
+                                <field name="route_map_data" widget="optimapp_routing_map" nolabel="1" class="w-100 d-block"/>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Liste des Plans de Tournées -->
+    <record id="view_optimapp_routing_plan_list" model="ir.ui.view">
+        <field name="name">optimapp.routing.plan.list</field>
+        <field name="model">optimapp.routing.plan</field>
+        <field name="arch" type="xml">
+            <list string="Route Plans">
+                <field name="route_date"/>
+                <field name="name"/>
+                <field name="depot_partner_id"/>
+                <field name="job_state" widget="badge"/>
+                <field name="job_score"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action et Menus -->
+    <record id="action_optimapp_routing_plan" model="ir.actions.act_window">
+        <field name="name">Route Optimization</field>
+        <field name="res_model">optimapp.routing.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_optimapp_routing_plans"
+              name="Routing"
+              parent="optimapp_core.menu_optimapp_root"
+              action="action_optimapp_routing_plan"
+              sequence="30"/>
+</odoo>

@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+access_optimapp_routing_plan_read,optimapp.routing.plan.read,optimapp.routing.plan,base.group_user,read,
+access_optimapp_routing_plan_update,optimapp.routing.plan.update,optimapp.routing.plan,base.group_user,update,
+access_optimapp_routing_plan_create,optimapp.routing.plan.create,optimapp.routing.plan,base.group_user,create,
+access_optimapp_routing_plan_delete,optimapp.routing.plan.delete,optimapp.routing.plan,base.group_user,delete,
+access_optimapp_routing_vehicle_read,optimapp.routing.vehicle.read,optimapp.routing.vehicle,base.group_user,read,
+access_optimapp_routing_vehicle_update,optimapp.routing.vehicle.update,optimapp.routing.vehicle,base.group_user,update,
+access_optimapp_routing_vehicle_create,optimapp.routing.vehicle.create,optimapp.routing.vehicle,base.group_user,create,
+access_optimapp_routing_vehicle_delete,optimapp.routing.vehicle.delete,optimapp.routing.vehicle,base.group_user,delete,
+access_optimapp_routing_stop_read,optimapp.routing.stop.read,optimapp.routing.stop,base.group_user,read,
+access_optimapp_routing_stop_update,optimapp.routing.stop.update,optimapp.routing.stop,base.group_user,update,
+access_optimapp_routing_stop_create,optimapp.routing.stop.create,optimapp.routing.stop,base.group_user,create,
+access_optimapp_routing_stop_delete,optimapp.routing.stop.delete,optimapp.routing.stop,base.group_user,delete,

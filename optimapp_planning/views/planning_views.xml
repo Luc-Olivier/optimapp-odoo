@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="planning_view_form_inherit_optimapp" model="ir.ui.view">
+        <field name="name">planning.slot.form.inherit.optimapp</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.planning_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="OptimApp">
+                    <field name="optimapp_pinned"/>
+                    <field name="optimapp_required_skill_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_optimapp_job_form_inherit_planning" model="ir.ui.view">
+        <field name="name">optimapp.job.form.inherit.planning</field>
+        <field name="model">optimapp.job</field>
+        <field name="inherit_id" ref="optimapp_core.view_optimapp_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Proposed Assignments" name="simulation_preview" invisible="not is_planning_domain">
+                    <field name="is_planning_domain" invisible="1"/>
+                    <field name="planning_simulation_html" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

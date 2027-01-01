@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="optimapp_profile_planning_default" model="optimapp.profile">
+        <field name="name">Standard Planning</field>
+        <field name="domain_type">planning</field>
+        <field name="spent_limit_seconds">15</field>
+        <field name="simulation_mode" eval="True"/>
+    </record>
+
+    <record id="optimapp_constraint_missing_skill" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_planning_default"/>
+        <field name="name">Required Skill Matched</field>
+        <field name="code">missingSkill</field>
+        <field name="impact_level">hard</field>
+        <field name="weight_value">10</field>
+    </record>
+
+    <record id="optimapp_constraint_overlapping_shifts" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_planning_default"/>
+        <field name="name">No Overlapping Shifts</field>
+        <field name="code">overlappingShifts</field>
+        <field name="impact_level">hard</field>
+        <field name="weight_value">10</field>
+    </record>
+
+    <record id="optimapp_constraint_max_hours" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_planning_default"/>
+        <field name="name">Weekly Working Hours Cap</field>
+        <field name="code">maxHoursPerWeek</field>
+        <field name="impact_level">soft</field>
+        <field name="weight_value">5</field>
+        <field name="has_threshold" eval="True"/>
+        <field name="threshold_value">38.0</field>
+        <field name="threshold_unit">hours</field>
+    </record>
+
+    <record id="optimapp_constraint_unassigned_shift" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_planning_default"/>
+        <field name="name">Assign All Shifts (Avoid Open Slots)</field>
+        <field name="code">unassignedShift</field>
+        <field name="impact_level">medium</field>
+        <field name="weight_value">10</field>
+    </record>
+
+    <record id="optimapp_constraint_employee_unavailable" model="optimapp.constraint">
+        <field name="profile_id" ref="optimapp_profile_planning_default"/>
+        <field name="name">Respect Employee Time Off / Unavailability</field>
+        <field name="code">employeeUnavailable</field>
+        <field name="impact_level">hard</field>
+        <field name="weight_value">10</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="optimapp_routing.RoutingMapWidget">
+        <div t-att-id="this.wrapperId" class="o_optimapp_routing_map_wrapper border rounded shadow-sm mb-3 bg-white">
+            <div class="d-flex flex-wrap justify-content-between align-items-center p-2 bg-light border-bottom">
+                <div class="fw-bold text-dark">
+                    <i class="fa fa-map-marker text-primary me-1"/> Interactive Route Map (OpenStreetMap)
+                </div>
+                <div class="d-flex flex-wrap gap-2 o_optimapp_legend"/>
+            </div>
+            <div class="o_optimapp_map_canvas" style="height: 460px; width: 100%; z-index: 1;"/>
+        </div>
+    </t>
+</templates>

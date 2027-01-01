@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_optimapp_profile_form" model="ir.ui.view">
+        <field name="name">optimapp.profile.form</field>
+        <field name="model">optimapp.profile</field>
+        <field name="arch" type="xml">
+            <form string="Optimization Profile">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g., Standard Weekly Planning"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="domain_type"/>
+                            <field name="spent_limit_seconds"/>
+                        </group>
+                        <group>
+                            <field name="simulation_mode"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Rules and Constraints" name="constraints">
+                            <field name="constraint_ids">
+                                <list editable="bottom">
+                                    <field name="active" widget="boolean_toggle"/>
+                                    <field name="name"/>
+                                    <field name="code" groups="base.group_no_one"/>
+                                    <field name="impact_level"
+                                           decoration-danger="impact_level == 'hard'"
+                                           decoration-warning="impact_level == 'medium'"
+                                           decoration-info="impact_level == 'soft'"/>
+                                    <field name="weight_value"/>
+                                    <field name="has_threshold" column_invisible="True"/>
+                                    <field name="threshold_value" invisible="not has_threshold"/>
+                                    <field name="threshold_unit" readonly="1" invisible="not has_threshold"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_optimapp_profile_list" model="ir.ui.view">
+        <field name="name">optimapp.profile.list</field>
+        <field name="model">optimapp.profile</field>
+        <field name="arch" type="xml">
+            <list string="Optimization Profiles">
+                <field name="name"/>
+                <field name="domain_type"/>
+                <field name="spent_limit_seconds"/>
+                <field name="simulation_mode"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_optimapp_job_list" model="ir.ui.view">
+        <field name="name">optimapp.job.list</field>
+        <field name="model">optimapp.job</field>
+        <field name="arch" type="xml">
+            <list string="Optimization History">
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="profile_id"/>
+                <field name="score"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'running'"
+                       decoration-warning="state == 'simulated'"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_optimapp_job_form" model="ir.ui.view">
+        <field name="name">optimapp.job.form</field>
+        <field name="model">optimapp.job</field>
+        <field name="arch" type="xml">
+            <form string="OptimApp Job">
+                <header>
+                    <button name="action_apply_solution" string="Apply Simulation"
+                            type="object" class="oe_highlight" invisible="state != 'simulated'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,simulated,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="profile_id"/>
+                            <field name="job_uuid"/>
+                        </group>
+                        <group>
+                            <field name="score"/>
+                            <field name="error_message" invisible="not error_message"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Score Analysis">
+                            <field name="score_analysis_html" nolabel="1"/>
+                        </page>
+                        <page string="JSON Logs (Debug)" groups="base.group_no_one">
+                            <group string="Request Sent">
+                                <field name="request_payload" nolabel="1"/>
+                            </group>
+                            <group string="Response Received">
+                                <field name="response_payload" nolabel="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.optimapp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="OptimApp" string="OptimApp" name="optimapp_core">
+                    <block title="Solver Engine Connection" name="optimapp_api_setting">
+                        <setting string="OptimApp Server" help="Solver Engine URL">
+                            <field name="optimapp_api_url"/>
+                        </setting>
+                        <setting string="SaaS Authentication" help="API Client Key">
+                            <field name="optimapp_api_key" password="True"/>
+                        </setting>
+                        <setting string="Subscription &amp; Monthly Quota" help="Balance synchronized from the OptimApp server">
+                            <div class="content-group">
+                                <div class="mt8">
+                                    <span class="o_form_label me-2">SaaS Account:</span>
+                                    <field name="optimapp_quota_company" readonly="1"/>
+                                </div>
+                                <div class="mt4">
+                                    <span class="o_form_label me-2">Monthly Credits:</span>
+                                    <field name="optimapp_quota_summary" readonly="1"/>
+                                </div>
+                                <div class="mt4">
+                                    <span class="o_form_label me-2">Max Duration / Job (sec):</span>
+                                    <field name="optimapp_quota_max_seconds" readonly="1"/>
+                                </div>
+                                <div class="mt16">
+                                    <button name="action_refresh_optimapp_quota"
+                                            type="object"
+                                            string="Refresh Quota"
+                                            class="btn-secondary"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_optimapp_profile" model="ir.actions.act_window">
+        <field name="name">Profiles &amp; Constraints</field>
+        <field name="res_model">optimapp.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_optimapp_job" model="ir.actions.act_window">
+        <field name="name">Optimizations (Jobs)</field>
+        <field name="res_model">optimapp.job</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_optimapp_root"
+              name="OptimApp"
+              web_icon="optimapp_core,static/description/icon.png"
+              sequence="50"/>
+
+    <menuitem id="menu_optimapp_jobs" name="Optimizations" parent="menu_optimapp_root" action="action_optimapp_job" sequence="10"/>
+    <menuitem id="menu_optimapp_profiles" name="Profiles &amp; Constraints" parent="menu_optimapp_root" action="action_optimapp_profile" sequence="20"/>
+</odoo>
