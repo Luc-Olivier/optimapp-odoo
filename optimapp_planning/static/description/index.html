@@ -1,154 +1,165 @@
 <section class="oe_container py-4">
     <div class="container">
-        <!-- Hero Header -->
-        <div class="text-center mb-5">
-            <span class="badge rounded-pill px-3 py-2 mb-3" style="background-color: #e6f7f2; color: #0f766e; font-size: 13px;">
-                Odoo 20 Decision Intelligence Engine &bull; Powered by Timefold Solver
-            </span>
-            <h1 class="display-5 fw-bold mb-3" style="color: #111827;">
-                OptimApp Core &mdash; Mathematical Optimization for Odoo 20
-            </h1>
-            <p class="lead text-muted mx-auto mb-4" style="max-width: 780px;">
-                Connect your Odoo 20 database to a dedicated constraint-satisfaction cloud powered by open-source Timefold Solver (Apache 2.0). Solve complex workforce, routing, production, and resource scheduling problems in seconds with Human-in-the-Loop simulation.
-            </p>
-            <div class="d-flex justify-content-center gap-3 flex-wrap mb-4">
-                <a href="https://open-teck.com" target="_blank" class="btn btn-lg px-4 py-2 text-white fw-semibold" style="background-color: #0d9488; border-radius: 8px;">
-                    Get Started &mdash; &euro;1/mo (300 Solver Seconds)
+        <!-- HERO BANNER -->
+        <div class="row align-items-center bg-light rounded-4 p-4 p-md-5 shadow-sm mb-5">
+            <div class="col-lg-12 text-center">
+                <span class="badge rounded-pill px-3 py-2 mb-3" style="background-color: #E0F2FE; color: #0369A1; font-size: 0.9rem;">
+                    Odoo 20 Decision Intelligence &bull; Powered by Timefold Solver
+                </span>
+                <h1 class="display-4 fw-bold text-dark mb-3">
+                    OptimApp Planning &mdash; AI Shift &amp; Workforce Optimization
+                </h1>
+                <p class="lead text-muted mx-auto mb-4" style="max-width: 780px;">
+                    Stop building employee schedules by hand. OptimApp connects Odoo 20 Planning to a dedicated constraint-satisfaction engine to generate conflict-free, skill-matched rosters in seconds&mdash;with safe Human-in-the-Loop simulation.
+                </p>
+                <div class="mb-4">
+                    <a href="https://www.open-teck.com/optimapp/signup" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg px-4 py-3 fw-bold shadow-sm me-2 mb-2">
+                        Get Started &mdash; &euro;1/mo (300 Solver Seconds)
+                    </a>
+                    <a href="https://vimeo.com/1257959487" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-4 py-3 fw-bold mb-2">
+                        Watch 1-Min Live Demo
+                    </a>
+                </div>
+                <img src="hero_banner.png" alt="OptimApp Planning for Odoo 20" class="img-fluid rounded-4 shadow border mt-2"/>
+            </div>
+        </div>
+
+        <!-- VIDEO DEMO SECTION -->
+        <div class="row my-5 py-3">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold">See OptimApp in Action (1-Min Live Demo)</h2>
+                <p class="text-muted">Watch how Odoo 20 solves a weekly shift schedule in seconds with Human-in-the-Loop simulation.</p>
+            </div>
+            <div class="col-lg-10 mx-auto text-center">
+                <a href="https://vimeo.com/1257959487" target="_blank" rel="noopener noreferrer" class="d-inline-block">
+                    <img src="video_thumbnail.png" alt="Watch OptimApp Live Demo on Vimeo" class="img-fluid rounded-4 shadow border"/>
                 </a>
             </div>
-            <div class="mt-4">
-                <img src="banner.png" alt="OptimApp Core Decision Intelligence for Odoo 20" class="img-fluid rounded shadow-sm border"/>
-            </div>
         </div>
 
-        <!-- Modular Architecture Callout (100% Future-Proof) -->
-        <div class="alert alert-info my-4 p-4 rounded border shadow-sm" style="background-color: #f0fdfa; border-color: #99f6e4 !important; color: #111827;">
-            <h4 class="fw-bold mb-2" style="color: #0f766e;">Modular Decision Intelligence for Odoo 20</h4>
-            <p class="mb-0">
-                <code>optimapp_core</code> is the foundational engine providing the async solver connector, dynamic constraint profiles, and Human-in-the-Loop simulation framework. Pair it with any official <strong>OptimApp</strong> domain extension (Workforce Planning, Fleet &amp; Delivery Routing, Production/MRP, Resource Scheduling, and more) using a single unified API key.
-            </p>
-        </div>
-
-        <!-- 3 Core Technical Pillars -->
+        <!-- KEY VALUE PILLARS -->
         <div class="row g-4 my-5">
             <div class="col-md-4">
-                <div class="p-4 h-100 rounded border bg-white shadow-sm">
-                    <h4 class="fw-bold mb-3" style="color: #0f766e;">1. Non-Blocking Async Architecture</h4>
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                    <h4 class="fw-bold mb-2">1. Zero Rule Violations</h4>
                     <p class="text-muted mb-0">
-                        Optimization jobs run asynchronously on dedicated high-frequency Ryzen servers and deliver results back via authenticated webhooks&mdash;keeping your Odoo HTTP workers 100% responsive.
+                        Automatically matches native Odoo HR skills (<code>hr.skill</code>), eliminates overlapping shifts, respects approved and pending time-off, and honors weekly working-hour caps while keeping locked shifts untouched.
                     </p>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="p-4 h-100 rounded border bg-white shadow-sm">
-                    <h4 class="fw-bold mb-3" style="color: #0f766e;">2. Dynamic Constraint Profiles</h4>
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                    <h4 class="fw-bold mb-2">2. Human-in-the-Loop Simulation</h4>
                     <p class="text-muted mb-0">
-                        Configure <strong>Mandatory (Hard)</strong>, <strong>High Priority (Medium)</strong>, and <strong>Preference (Soft)</strong> business rules, weights, and numeric thresholds directly inside Odoo without writing a single line of solver code.
+                        Review the optimization score (<code>0 Violations</code>) and inspect every proposed assignment in a safe preview mode first. Apply changes to Odoo Planning in one click only when you approve.
                     </p>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="p-4 h-100 rounded border bg-white shadow-sm">
-                    <h4 class="fw-bold mb-3" style="color: #0f766e;">3. Zero Data Retention &amp; Privacy</h4>
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                    <h4 class="fw-bold mb-2">3. Zero Data Retention &amp; Privacy</h4>
                     <p class="text-muted mb-0">
-                        Operational payloads are processed strictly in RAM during solving and discarded immediately upon webhook delivery. Full GDPR compliance with zero database persistence on solver nodes.
+                        Powered by open-source Timefold Solver (Apache 2.0) on dedicated high-frequency Ryzen servers. Operational schedule data is processed strictly in memory and never retained after solving.
                     </p>
                 </div>
             </div>
         </div>
 
-        <div class="oe_demo oe_picture oe_screenshot" style="max-width: 860px; margin: 0 auto 44px;">
-            <a href="https://vimeo.com/1257959487" target="_blank">
-                <img src="video_thumbnail.png" alt="Watch OptimApp Routing Live Demo" class="img-fluid" style="border-radius: 12px; border: 1px solid #e2e8f0;" />
-            </a>
-        </div>
-
-        <!-- How the Decision Intelligence Workflow Works -->
-        <div class="my-5 pt-3">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold" style="color: #111827;">How the Decision Intelligence Workflow Works</h2>
-                <p class="text-muted">100% native Odoo 20 experience&mdash;from no-code rule configuration to Human-in-the-Loop approval.</p>
+        <!-- SCREENSHOTS WALKTHROUGH -->
+        <div class="row my-5 py-3">
+            <div class="col-12 text-center mb-5">
+                <h2 class="fw-bold">How It Works Inside Odoo 20</h2>
+                <p class="text-muted">100% native Odoo interface&mdash;no external spreadsheets or manual data exports.</p>
             </div>
 
-            <div class="mb-5">
-                <h4 class="fw-bold mb-2" style="color: #111827;">1. Simple 3-Step Optimization Pipeline</h4>
-                <p class="text-muted mb-3">
-                    Connect your unified API key in under 2 minutes, send domain constraints from Odoo, and receive optimal solutions asynchronously.
-                </p>
-                <img src="optimapp_3_steps.png" alt="OptimApp 3-Step Workflow" class="img-fluid rounded shadow-sm border"/>
+            <div class="col-lg-10 mx-auto mb-5">
+                <h4 class="fw-bold mb-2">Step 1: Configure Your Business Rules &amp; Priorities</h4>
+                <p class="text-muted">Set Hard (mandatory), Medium, and Soft constraints&mdash;such as required employee skills, no overlapping shifts, employee time-off, and maximum weekly hours.</p>
+                <img src="screenshot_1.png" alt="OptimApp Constraint Profiles" class="img-fluid rounded-4 shadow border"/>
             </div>
 
-            <div class="mb-5">
-                <h4 class="fw-bold mb-2" style="color: #111827;">2. No-Code Rules, Weights &amp; Thresholds</h4>
-                <p class="text-muted mb-3">
-                    Toggle rules on or off, fine-tune Hard/Medium/Soft impact weights, and enable Sandbox Simulation Mode per business domain directly from Odoo.
-                </p>
-                <img src="optimapp_profile_constraints.png" alt="OptimApp No-Code Constraint Profiles" class="img-fluid rounded shadow-sm border"/>
+            <div class="col-lg-10 mx-auto mb-5">
+                <h4 class="fw-bold mb-2">Step 2: Launch Non-Blocking Optimization</h4>
+                <p class="text-muted">Select your planning horizon and team directly from Odoo Planning. Computation runs asynchronously on our dedicated solver cloud without freezing your Odoo workers.</p>
+                <img src="screenshot_2.png" alt="OptimApp Launch Wizard" class="img-fluid rounded-4 shadow border"/>
             </div>
 
-            <div class="mb-5">
-                <h4 class="fw-bold mb-2" style="color: #111827;">3. Centralized Job Tracking &amp; Score Analysis</h4>
-                <p class="text-muted mb-3">
-                    Audit every optimization run across all installed OptimApp modules, verify zero constraint violations (<code>0hard/0medium</code>), and approve simulated results in one click.
-                </p>
-                <img src="optimapp_jobs_list.png" alt="OptimApp Centralized Optimization Jobs" class="img-fluid rounded shadow-sm border"/>
+            <div class="col-lg-10 mx-auto mb-4">
+                <h4 class="fw-bold mb-2">Step 3: Review Simulation &amp; Apply in One Click</h4>
+                <p class="text-muted">Verify zero constraint violations, compare AI-proposed assignments alongside locked shifts, and publish directly to your Odoo Planning Gantt view.</p>
+                <img src="screenshot_3.png" alt="OptimApp Simulation Review" class="img-fluid rounded-4 shadow border"/>
             </div>
         </div>
 
-        <!-- Pricing Section -->
-        <div class="my-5 pt-4 border-top">
-            <div class="text-center mb-4">
-                <h2 class="fw-bold" style="color: #111827;">Simple, Compute-Based SaaS Plans</h2>
-                <p class="text-muted">One API key unlocks all OptimApp domain modules. You are only billed for actual solver compute seconds used.</p>
+        <!-- PRICING PLANS -->
+        <div class="row my-5 py-4 bg-light rounded-4 p-4 p-md-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="fw-bold">Simple, Compute-Based SaaS Plans</h2>
+                <p class="text-muted">Full unthrottled solver engine on every plan. You are only billed for actual solver compute seconds used.</p>
             </div>
-
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="p-4 h-100 rounded border bg-white shadow-sm">
-                        <h5 class="fw-bold">Discovery</h5>
-                        <div class="h2 fw-bold my-2" style="color: #0d9488;">&euro;1 <small class="fs-6 text-muted">/ month</small></div>
-                        <p class="text-muted small">Full solver engine for evaluation &amp; small teams</p>
-                        <ul class="list-unstyled small mb-4">
-                            <li class="mb-2">&#10003; <strong>300 solver seconds</strong> included / month</li>
-                            <li class="mb-2">&#10003; Full constraint engine (no problem-size cap)</li>
-                            <li class="mb-2">&#10003; Safe Human-in-the-Loop Simulation Mode</li>
-                        </ul>
-                        <a href="https://open-teck.com" target="_blank" class="btn btn-outline-secondary w-100">Start Discovery (&euro;1/mo)</a>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="p-4 h-100 rounded border shadow-sm bg-white" style="border-color: #0d9488 !important; border-width: 2px !important;">
-                        <span class="badge mb-2" style="background-color: #0d9488;">Most Popular</span>
-                        <h5 class="fw-bold">Pro</h5>
-                        <div class="h2 fw-bold my-2" style="color: #0d9488;">&euro;49 <small class="fs-6 text-muted">/ month</small></div>
-                        <p class="text-muted small">For growing operational teams</p>
-                        <ul class="list-unstyled small mb-4">
-                            <li class="mb-2">&#10003; <strong>3,600 solver seconds</strong> (1h pure compute) / month</li>
-                            <li class="mb-2">&#10003; Custom solving duration until score convergence</li>
-                            <li class="mb-2">&#10003; Priority solver queue &amp; email support</li>
-                        </ul>
-                        <a href="https://open-teck.com" target="_blank" class="btn text-white w-100" style="background-color: #0d9488;">Choose Pro (&euro;49/mo)</a>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="p-4 h-100 rounded border bg-white shadow-sm">
-                        <h5 class="fw-bold">Enterprise</h5>
-                        <div class="h2 fw-bold my-2" style="color: #0d9488;">&euro;149 <small class="fs-6 text-muted">/ month</small></div>
-                        <p class="text-muted small">For large multi-site organizations</p>
-                        <ul class="list-unstyled small mb-4">
-                            <li class="mb-2">&#10003; <strong>18,000 solver seconds</strong> (5h pure compute) / month</li>
-                            <li class="mb-2">&#10003; Unlimited solving duration per optimization</li>
-                            <li class="mb-2">&#10003; Multi-environment API support (Prod + Staging)</li>
-                        </ul>
-                        <a href="https://open-teck.com" target="_blank" class="btn btn-outline-secondary w-100">Choose Enterprise (&euro;149/mo)</a>
-                    </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+                    <h5 class="text-uppercase text-muted fw-bold">Discovery</h5>
+                    <div class="display-6 fw-bold my-2">&euro;1 <small class="fs-6 text-muted">/ month</small></div>
+                    <p class="text-muted small mb-3">Full solver engine for evaluation &amp; small teams</p>
+                    <ul class="list-unstyled text-start small mb-4">
+                        <li class="mb-2">&#10003; <strong>300 solver seconds</strong> included / month</li>
+                        <li class="mb-2">&#10003; Full constraint engine (no problem-size cap)</li>
+                        <li class="mb-2">&#10003; Safe Human-in-the-Loop Simulation Mode</li>
+                    </ul>
+                    <a href="https://www.open-teck.com/optimapp/signup?plan=discovery" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary w-100 mt-auto fw-bold">
+                        Start Discovery (&euro;1/mo)
+                    </a>
                 </div>
             </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 border-primary shadow rounded-4 p-4 text-center">
+                    <span class="badge bg-primary mb-2 mx-auto">Most Popular</span>
+                    <h5 class="text-uppercase text-primary fw-bold">Pro</h5>
+                    <div class="display-6 fw-bold my-2">&euro;49 <small class="fs-6 text-muted">/ month</small></div>
+                    <p class="text-muted small mb-3">For growing operational teams</p>
+                    <ul class="list-unstyled text-start small mb-4">
+                        <li class="mb-2">&#10003; <strong>3,600 solver seconds</strong> (1h pure compute) / month</li>
+                        <li class="mb-2">&#10003; Custom solving duration until score convergence</li>
+                        <li class="mb-2">&#10003; Priority solver queue &amp; email support</li>
+                    </ul>
+                    <a href="https://www.open-teck.com/optimapp/signup?plan=pro" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-100 mt-auto fw-bold">
+                        Choose Pro (&euro;49/mo)
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+                    <h5 class="text-uppercase text-muted fw-bold">Enterprise</h5>
+                    <div class="display-6 fw-bold my-2">&euro;149 <small class="fs-6 text-muted">/ month</small></div>
+                    <p class="text-muted small mb-3">For large multi-site organizations</p>
+                    <ul class="list-unstyled text-start small mb-4">
+                        <li class="mb-2">&#10003; <strong>18,000 solver seconds</strong> (5h pure compute) / month</li>
+                        <li class="mb-2">&#10003; Unlimited solving duration per optimization</li>
+                        <li class="mb-2">&#10003; Multi-environment API support (Prod + Staging)</li>
+                    </ul>
+                    <a href="https://www.open-teck.com/optimapp/signup?plan=enterprise" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary w-100 mt-auto fw-bold">
+                        Choose Enterprise (&euro;149/mo)
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 text-center mt-2">
+                <p class="small text-muted mb-0">
+                    All prices exclude VAT. EU B2B reverse charge (0% VAT) or local Belgian VAT (21%) applies automatically at checkout.
+                </p>
+            </div>
+        </div>
 
-            <div class="text-center text-muted small mt-4">
-                <p class="mb-1">All prices exclude VAT. EU B2B reverse charge (0% VAT) or local Belgian VAT (21%) applies automatically at checkout.</p>
-                <p class="mb-1"><strong>Compatibility:</strong> Odoo 20.0 (Community &amp; Enterprise). Requires an active OptimApp API key.</p>
-                <p class="mb-0">Developed and maintained by <strong>Open-Teck</strong> (Belgium) &bull; <a href="https://open-teck.com" target="_blank">open-teck.com</a></p>
+        <!-- FOOTER & REQUIREMENTS -->
+        <div class="row mt-5 pt-3 border-top text-center">
+            <div class="col-12">
+                <p class="text-muted mb-1">
+                    <strong>Requirements:</strong> Odoo 20.0 (Community or Enterprise), <code>optimapp_core</code> (installed automatically), and an active OptimApp API key.
+                </p>
+                <p class="text-muted small mb-0">
+                    Developed and maintained by <strong>Open-Teck</strong> (Belgium) &bull;
+                    <a href="https://www.open-teck.com" target="_blank" rel="noopener noreferrer">www.open-teck.com</a>
+                </p>
             </div>
         </div>
     </div>
