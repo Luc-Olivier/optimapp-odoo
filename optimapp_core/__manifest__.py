@@ -23,12 +23,10 @@
     ],
     'images': [
         'static/description/banner.png',
-        'static/description/optimapp_before_after.png',
-        'static/description/optimapp_simulation_preview.png',
         'static/description/optimapp_3_steps.png',
         'static/description/optimapp_jobs_list.png',
         'static/description/optimapp_profile_constraints.png',
-        'static/description/optimapp_profiles_list.png',
+        'static/description/video_thumbnail.png',
     ],
     'installable': True,
     'application': True,
